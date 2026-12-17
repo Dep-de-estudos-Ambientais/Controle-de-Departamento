@@ -21,18 +21,18 @@
     button,input,select{font:inherit}button{cursor:pointer}
     .shell{min-height:100vh}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
     .hero{position:relative;overflow:hidden;color:#fff;min-height:410px;padding:24px clamp(18px,4vw,58px) 128px;background:#0b3025}
-    .hero-carousel{position:absolute;inset:-40px -100px;overflow:hidden;opacity:.34;filter:saturate(.88) contrast(.96)}
+    .hero-carousel{position:absolute;inset:-40px -100px;overflow:hidden;opacity:.42;filter:saturate(.9) contrast(.98)}
     .hero-track{height:100%;display:flex;align-items:center;gap:24px;width:max-content;animation:coverFlow 70s linear infinite}
     .hero-track img{height:430px;width:auto;border-radius:12px;box-shadow:0 20px 45px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
     .hero-track img:nth-child(2n){transform:rotate(1.8deg) translateY(17px)}
     .hero-track img:nth-child(3n){transform:rotate(-2.2deg) translateY(-14px)}
     @keyframes coverFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     .hero-shade{position:absolute;inset:0;background:
-      radial-gradient(circle at 78% 8%,rgba(181,221,106,.25),transparent 31%),
-      linear-gradient(100deg,rgba(4,31,24,.96) 5%,rgba(7,48,35,.89) 48%,rgba(14,74,53,.82));
+      radial-gradient(circle at 78% 8%,rgba(181,221,106,.20),transparent 31%),
+      linear-gradient(100deg,rgba(4,31,24,.86) 5%,rgba(7,48,35,.79) 48%,rgba(14,74,53,.72));
       backdrop-filter:blur(.4px)}
     .hero-shade:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to bottom,#000,transparent 87%)}
-    .hero-inner{max-width:1500px;margin:auto;position:relative;z-index:2}
+    .hero-inner{max-width:1500px;width:100%;margin:auto;position:relative;z-index:2}
     .topline{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand-lockup{display:flex;align-items:center;gap:18px;min-width:0}
     .brand-mark{width:78px;height:78px;background:#fff;border-radius:21px;padding:8px;display:grid;place-items:center;box-shadow:0 15px 40px rgba(0,0,0,.16)}
@@ -44,15 +44,15 @@
     .hero-copy{max-width:960px;margin:54px auto 0;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900;color:#d7f1a3}.eyebrow:before{content:"";width:27px;height:2px;background:var(--lime)}
     .hero h1{font-size:clamp(34px,4.1vw,57px);letter-spacing:-.045em;line-height:1.06;margin:15px auto 0}.hero h1 span{color:#d9f4a5}
     .subtitle{font-size:14px;color:#d4e2dc;line-height:1.65;margin:17px auto 0;max-width:800px}
-    .page-tabs{position:relative;z-index:4;max-width:1000px;margin:-77px auto 70px;display:flex;justify-content:center;gap:8px;padding:10px}
+    .page-tabs{position:relative;z-index:4;max-width:1500px;margin:-77px auto 70px;display:flex;justify-content:center;gap:8px;padding:10px}
     .page-tab{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);backdrop-filter:blur(13px);color:#fff;border-radius:15px;padding:13px 20px;font-weight:800;font-size:12px}
     .page-tab.active,.page-tab:hover{background:#fff;color:var(--forest)}
-    main{max-width:1500px;margin:auto;padding:0 clamp(15px,3vw,36px) 58px}
+    main{max-width:1500px;width:100%;margin:auto;padding:0 clamp(15px,3vw,36px) 58px}
     .overview-toolbar{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:19px 21px;margin-bottom:15px}
     .toolbar-title h2{font-size:18px;margin:0}.toolbar-title p{margin:5px 0 0;color:var(--muted);font-size:11.5px}
     .year-control{display:flex;gap:9px;align-items:center}.year-control label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:900}
     .control{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);outline:none}.control:focus{border-color:#82b6a0;box-shadow:0 0 0 3px rgba(45,139,98,.1)}
-    .kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.kpi{padding:17px;min-height:135px;position:relative;overflow:hidden}
+    .kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.kpi{padding:17px;min-height:135px;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.kpi.clickable{cursor:pointer}.kpi.clickable:hover{transform:translateY(-3px);box-shadow:0 22px 58px rgba(15,52,39,.14);border-color:#b8d5c7}.kpi.clickable:focus-visible{outline:3px solid rgba(45,139,98,.22);outline-offset:2px}.kpi-click{display:inline-flex;margin-top:8px;font-size:8.8px;font-weight:850;color:#2d8b62;letter-spacing:.03em}
     .kpi:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-38px;top:-40px;background:linear-gradient(135deg,rgba(181,221,106,.18),transparent)}
     .kpi-label{font-size:9.8px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--muted)}
     .kpi-value{font-size:32px;font-weight:900;letter-spacing:-.045em;margin-top:10px;color:var(--forest)}.kpi-note{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
@@ -60,7 +60,7 @@
     .progress-track{height:7px;border-radius:99px;background:#edf2ef;overflow:hidden;margin-top:11px}.progress-track div{height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
     .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:36px 2px 13px}.section-kicker{font-size:9.5px;color:var(--green);font-weight:900;letter-spacing:.14em;text-transform:uppercase}.section-head h2{font-size:23px;margin:5px 0 0;letter-spacing:-.025em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
     .executive{display:grid;grid-template-columns:1.25fr .85fr .85fr;gap:14px}.chart-card{padding:20px}.chart-card h3{font-size:15px;margin:0}.desc{font-size:10.5px;color:var(--muted);margin-top:4px}.chart-wrap{height:290px;margin-top:10px;position:relative}.chart-card.large .chart-wrap{height:310px}
-    .planning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.planning-card{padding:20px}.planning-card.primary{background:linear-gradient(135deg,#0b3025,#18543d);border-color:transparent;color:#fff}
+    .planning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.planning-grid.cols-1{grid-template-columns:1fr}.planning-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.planning-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.planning-card{padding:20px;min-height:230px}.planning-card.primary{background:linear-gradient(135deg,#0b3025,#18543d);border-color:transparent;color:#fff}
     .plan-label{font-size:9.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}.primary .plan-label{color:#d4efa1}
     .plan-big{font-size:38px;font-weight:900;letter-spacing:-.05em;margin-top:7px}.plan-desc{font-size:10.8px;color:var(--muted);margin-top:4px;min-height:31px}.primary .plan-desc{color:#c9ddd4}
     .plan-progress{height:9px;background:#edf2ef;border-radius:99px;overflow:hidden;margin:16px 0 9px}.primary .plan-progress{background:rgba(255,255,255,.13)}.plan-progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px}
@@ -76,13 +76,18 @@
     .type-cell{font-weight:850;color:var(--green);white-space:nowrap}.year-chip{display:inline-flex;border-radius:8px;background:#eef3f0;padding:4px 7px;font-size:9px;font-weight:800;color:#496258}.activity-cell{font-weight:750;max-width:440px}.detail-cell{color:var(--muted);max-width:330px}
     .pill{display:inline-flex;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:850;white-space:nowrap}.pill.ok{background:#e3f5ec;color:#16704d}.pill.run{background:#fff0d7;color:#946313}.pill.late{background:#fde8e7;color:#9e3e3e}.pill.neutral{background:#edf1ef;color:#5d7167}.pill.blue{background:#e9f2fb;color:#346c9b}
     .table-footer{display:flex;justify-content:space-between;padding:12px 16px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
-    .portfolio-head{text-align:center;padding:10px 0 23px}.portfolio-head h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;margin:7px 0}.portfolio-head p{font-size:13px;color:var(--muted);margin:0}.portfolio-stat{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px}.portfolio-stat span{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 17px;color:var(--muted);font-size:11px}.portfolio-stat strong{font-size:18px;color:var(--forest);margin-right:4px}
-    .portfolio-toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;max-width:880px;margin:0 auto 20px}.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.area-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.area-card summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:13px}.area-card summary::-webkit-details-marker{display:none}.area-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--area) 13%,#fff);color:var(--area);font-size:21px}.area-title{flex:1}.area-title strong{display:block;font-size:14px}.area-title small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.area-body{padding:0 19px 19px}.area-desc{background:#f2f7f4;border-left:3px solid var(--area);border-radius:13px;padding:15px;font-size:11px;line-height:1.65;color:#4c6258}.portfolio-list{display:grid;gap:8px;margin-top:12px}.portfolio-product{border:1px solid var(--line);border-radius:13px;padding:13px}.project-top{display:flex;justify-content:space-between;gap:12px}.project-name{font-size:11.5px;font-weight:800;line-height:1.5}.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.strength{border-top:1px solid #edf2ef;margin-top:10px;padding-top:10px;font-size:10.5px;color:#5c7067;line-height:1.6}.project-link{display:inline-block;margin-top:9px;color:#18724c;font-size:10px;font-weight:850;text-decoration:none}
+    .portfolio-head{text-align:left;padding:0 2px 23px}.portfolio-head h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;margin:7px 0}.portfolio-head p{font-size:13px;color:var(--muted);margin:0}.portfolio-stat{display:flex;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin-top:20px}.portfolio-stat span{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 17px;color:var(--muted);font-size:11px}.portfolio-stat strong{font-size:18px;color:var(--forest);margin-right:4px}
+    .portfolio-toolbar{display:grid;grid-template-columns:1fr 220px;gap:10px;max-width:none;margin:0 0 20px}.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.area-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.area-card summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:13px}.area-card summary::-webkit-details-marker{display:none}.area-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--area) 13%,#fff);color:var(--area);font-size:21px}.area-title{flex:1}.area-title strong{display:block;font-size:14px}.area-title small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.area-body{padding:0 19px 19px}.area-desc{background:#f2f7f4;border-left:3px solid var(--area);border-radius:13px;padding:15px;font-size:11px;line-height:1.65;color:#4c6258}.portfolio-list{display:grid;gap:8px;margin-top:12px}.portfolio-product{border:1px solid var(--line);border-radius:13px;padding:13px}.project-top{display:flex;justify-content:space-between;gap:12px}.project-name{font-size:11.5px;font-weight:800;line-height:1.5}.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.strength{border-top:1px solid #edf2ef;margin-top:10px;padding-top:10px;font-size:10.5px;color:#5c7067;line-height:1.6}.project-link{display:inline-block;margin-top:9px;color:#18724c;font-size:10px;font-weight:850;text-decoration:none}
     .team-card{margin-top:35px;padding:22px}.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:13px}.team-member{background:#fff;padding:13px 15px}.team-member strong{display:block;font-size:11.5px}.team-member span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+    .project-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,28,22,.58);backdrop-filter:blur(7px)}
+    .project-modal.show{display:flex}.project-modal-panel{width:min(980px,96vw);max-height:min(82vh,820px);overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 90px rgba(4,31,24,.28);display:flex;flex-direction:column}
+    .project-modal-head{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:18px;background:#f8fbf9}.project-modal-head h3{margin:3px 0 0;font-size:21px;letter-spacing:-.025em}.project-modal-head p{margin:5px 0 0;font-size:10.5px;color:var(--muted)}
+    .modal-close{border:1px solid var(--line);background:#fff;color:var(--forest);width:38px;height:38px;border-radius:12px;font-size:20px;line-height:1}.project-modal-body{overflow:auto;padding:14px 18px 20px}.modal-project-list{display:grid;gap:9px}
+    .modal-project{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(160px,.65fr);gap:12px}.modal-project-name{font-size:12px;font-weight:850;line-height:1.45}.modal-project-id{font-size:9px;color:var(--green);font-weight:900;margin-bottom:4px}.modal-project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.modal-project-side{font-size:9.8px;line-height:1.65;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}.modal-empty{padding:32px;text-align:center;color:var(--muted);font-size:11px}
     .error{display:none;background:#fde8e7;color:#923f3f;border:1px solid #f2c8c5;border-radius:13px;padding:11px 13px;margin-bottom:12px;font-size:11px}.error.show{display:block}
     .loading{position:fixed;inset:0;background:rgba(243,247,244,.75);backdrop-filter:blur(4px);display:none;place-items:center;z-index:999}.loading.show{display:grid}.spinner{width:43px;height:43px;border:4px solid #dbe8e1;border-top-color:var(--green);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:1250px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.executive{grid-template-columns:1fr 1fr}.executive .large{grid-column:1/-1}.planning-grid{grid-template-columns:1fr 1fr}.planning-card:last-child{grid-column:1/-1}.activity-summary{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:820px){.topline{align-items:flex-start}.brand-name{font-size:12px}.actions{max-width:270px}.overview-toolbar{grid-template-columns:1fr}.year-control{justify-content:flex-start}.executive,.planning-grid{grid-template-columns:1fr}.planning-card:last-child{grid-column:auto}.registry-toolbar{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}}
+    @media(max-width:980px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.executive{grid-template-columns:1fr 1fr}.executive .large{grid-column:1/-1}.activity-summary{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:820px){.topline{align-items:flex-start}.brand-name{font-size:12px}.actions{max-width:270px}.overview-toolbar{grid-template-columns:1fr}.year-control{justify-content:flex-start}.executive,.planning-grid,.planning-grid.cols-1,.planning-grid.cols-2,.planning-grid.cols-3{grid-template-columns:1fr}.registry-toolbar{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.modal-project{grid-template-columns:1fr}.modal-project-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:9px}}
     @media(max-width:590px){.hero{min-height:420px;padding-bottom:125px}.topline{display:block}.actions{margin-top:13px;justify-content:flex-start;max-width:none}.hero-copy{margin-top:36px}.brand-mark{width:64px;height:64px}.brand-name{font-size:10.5px;white-space:normal}.page-tabs{margin-bottom:58px}.kpi-grid{grid-template-columns:1fr 1fr}.activity-summary{grid-template-columns:1fr 1fr}.registry-toolbar{grid-template-columns:1fr}.portfolio-toolbar{grid-template-columns:1fr}.hero-track img{height:390px}}
     @media(max-width:410px){.kpi-grid{grid-template-columns:1fr}.activity-summary{grid-template-columns:1fr}}
   </style>
@@ -205,6 +210,17 @@
   </main>
 </div>
 
+
+<div class="project-modal" id="projectModal" aria-hidden="true" onclick="if(event.target===this)closeProjectModal()">
+  <div class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-head">
+      <div><div class="section-kicker" id="projectModalKicker">Projetos</div><h3 id="projectModalTitle">Detalhamento</h3><p id="projectModalSubtitle"></p></div>
+      <button class="modal-close" type="button" aria-label="Fechar" onclick="closeProjectModal()">×</button>
+    </div>
+    <div class="project-modal-body"><div class="modal-project-list" id="projectModalList"></div></div>
+  </div>
+</div>
+
 <div class="loading" id="loading"><div class="spinner"></div></div>
 
 <script>
@@ -283,26 +299,57 @@ function setupYears(){
 function setAnalysisYear(v){analysisYear=Number(v);const ay=document.getElementById('activityYear');if(ay)ay.value=String(analysisYear);renderOverview();renderRegistry()}
 
 function scopeProjects(){return data.projetos.filter(x=>x.anoCompetencia===analysisYear)}
-function kpi(label,value,note,cls=''){return`<article class="card kpi ${cls}"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-note">${esc(note)}</div></article>`}
+function kpi(label,value,note,cls='',filter=''){
+  const clickable=!!filter;
+  const attrs=clickable?` role="button" tabindex="0" onclick="openProjectModal('${filter}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${filter}')}"`:'';
+  return`<article class="card kpi ${cls} ${clickable?'clickable':''}"${attrs}><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-note">${esc(note)}</div>${clickable?'<span class="kpi-click">Ver projetos →</span>':''}</article>`
+}
 function renderKPIs(){
   const p=scopeProjects(),done=p.filter(x=>x.status==='Concluído').length,running=p.filter(x=>x.status==='Em andamento').length,late=p.filter(x=>x.situacao==='Atrasado').length,notDone=p.length-done,rate=pct(done,p.length);
   document.getElementById('kpiGrid').innerHTML=[
     kpi('Carteira do ano',p.length,`Projetos com ano de competência ${analysisYear}`),
-    kpi('Concluídos',done,'Status atual da carteira','good'),
-    kpi('Em andamento',running,'Projetos em execução'),
-    kpi('Não entregues',notDone,'Inclui andamento, adiados e não iniciados','warn'),
-    kpi('Atrasados',late,'Conforme situação do prazo','danger'),
+    kpi('Concluídos',done,'Status atual da carteira','good','concluidos'),
+    kpi('Em andamento',running,'Projetos em execução','','andamento'),
+    kpi('Não entregues',notDone,'Inclui andamento, adiados e não iniciados','warn','nao-entregues'),
+    kpi('Atrasados',late,'Conforme situação do prazo','danger','atrasados'),
     `<article class="card kpi good"><div class="kpi-label">Taxa de execução</div><div class="kpi-value">${rate.toFixed(1).replace('.',',')}%</div><div class="kpi-note">${done} de ${p.length} concluídos</div><div class="progress-track"><div style="width:${Math.min(rate,100)}%"></div></div></article>`
   ].join('')
 }
+function projectSetForModal(kind){
+  const p=scopeProjects();
+  if(kind==='concluidos')return p.filter(x=>x.status==='Concluído');
+  if(kind==='andamento')return p.filter(x=>x.status==='Em andamento');
+  if(kind==='nao-entregues')return p.filter(x=>x.status!=='Concluído');
+  if(kind==='atrasados')return p.filter(x=>x.situacao==='Atrasado');
+  return p;
+}
+function openProjectModal(kind){
+  const labels={
+    'concluidos':['Projetos concluídos','Projetos da carteira com status Concluído'],
+    'andamento':['Projetos em andamento','Projetos da carteira atualmente em execução'],
+    'nao-entregues':['Projetos não entregues','Projetos da carteira ainda não concluídos'],
+    'atrasados':['Projetos atrasados','Projetos cuja SITUAÇÃO DO PRAZO está marcada como Atrasado']
+  };
+  const [title,desc]=labels[kind]||['Projetos','Detalhamento da carteira'];
+  const items=projectSetForModal(kind).sort((a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999','pt-BR')||a.nome.localeCompare(b.nome,'pt-BR'));
+  document.getElementById('projectModalKicker').textContent=`Ano de análise · ${analysisYear}`;
+  document.getElementById('projectModalTitle').textContent=`${title} · ${items.length}`;
+  document.getElementById('projectModalSubtitle').textContent=desc;
+  document.getElementById('projectModalList').innerHTML=items.length?items.map(x=>`<article class="modal-project"><div><div class="modal-project-id">${esc(x.id||'SEM ID')}</div><div class="modal-project-name">${esc(x.nome)}</div><div class="modal-project-meta"><span class="pill ${pillClass(x.status)}">${esc(x.status)}</span>${x.situacao?`<span class="pill ${pillClass(x.situacao)}">${esc(x.situacao)}</span>`:''}${x.prioridade?`<span class="year-chip">Prioridade ${esc(x.prioridade)}</span>`:''}</div></div><div class="modal-project-side"><b>Etapa:</b> ${esc(x.etapa||'—')}<br><b>Responsável:</b> ${esc(x.responsavel||'—')}<br><b>Prazo:</b> ${esc(x.prazo||'—')}${x.gargalo?`<br><b>Gargalo:</b> ${esc(x.gargalo)}`:''}${x.proxima?`<br><b>Próxima ação:</b> ${esc(x.proxima)}`:''}</div></article>`).join(''):'<div class="modal-empty">Nenhum projeto nesta situação para o ano selecionado.</div>';
+  const modal=document.getElementById('projectModal');modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeProjectModal(){const modal=document.getElementById('projectModal');if(!modal)return;modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProjectModal()});
+
 const centerText={id:'centerText',afterDraw(chart){if(chart.config.type!=='doughnut')return;const ds=chart.data.datasets[0];const total=ds.data.reduce((a,b)=>a+Number(b||0),0);const {ctx,chartArea:{left,right,top,bottom}}=chart;ctx.save();ctx.textAlign='center';ctx.fillStyle=COLORS.forest;ctx.font='900 26px Inter,system-ui,sans-serif';ctx.fillText(total,(left+right)/2,(top+bottom)/2-1);ctx.fillStyle='#75867f';ctx.font='700 9px Inter,system-ui,sans-serif';ctx.fillText('REGISTROS',(left+right)/2,(top+bottom)/2+16);ctx.restore()}};
-if(window.Chart)Chart.register(centerText);
+const valueLabels={id:'valueLabels',afterDatasetsDraw(chart){const ctx=chart.ctx;ctx.save();chart.data.datasets.forEach((ds,di)=>{const meta=chart.getDatasetMeta(di);if(meta.hidden)return;meta.data.forEach((el,i)=>{const value=Number(ds.data[i]||0);if(!Number.isFinite(value)||value===0)return;const p=el.tooltipPosition();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 11px Inter,system-ui,sans-serif';if(chart.config.type==='bar'){ctx.fillStyle=COLORS.forest;ctx.textBaseline='bottom';ctx.fillText(String(value),p.x,p.y-7)}else if(chart.config.type==='doughnut'){ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.22)';ctx.shadowBlur=2;ctx.fillText(String(value),p.x,p.y);ctx.shadowBlur=0}})});ctx.restore()}};
+if(window.Chart)Chart.register(centerText,valueLabels);
 function chartLegend(){return{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:7,boxHeight:7,padding:13,color:'#63766e',font:{size:9,weight:'700'}}}}
 function replaceChart(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
 function renderCharts(){
   const p=scopeProjects();
   const ds=data.demandas.filter(x=>x.ano===analysisYear).length,es=data.eventos.filter(x=>x.ano===analysisYear).length,rs=data.reunioes.filter(x=>x.ano===analysisYear).length;
-  replaceChart('activityChart',{type:'bar',data:{labels:['Demandas','Eventos','Reuniões'],datasets:[{label:String(analysisYear),data:[ds,es,rs],backgroundColor:[COLORS.green,COLORS.blue,COLORS.purple],borderRadius:10,maxBarThickness:72}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#50655c',font:{size:10,weight:'700'}}},y:{beginAtZero:true,border:{display:false},grid:{color:'#e8efeb'},ticks:{precision:0,color:'#7a8c84',font:{size:9}}}}}});
+  replaceChart('activityChart',{type:'bar',data:{labels:['Demandas','Eventos','Reuniões'],datasets:[{label:String(analysisYear),data:[ds,es,rs],backgroundColor:[COLORS.green,COLORS.blue,COLORS.purple],borderRadius:10,maxBarThickness:72}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18}},plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#50655c',font:{size:10,weight:'700'}}},y:{beginAtZero:true,border:{display:false},grid:{color:'#e8efeb'},ticks:{precision:0,color:'#7a8c84',font:{size:9}}}}}});
   const pc=countBy(p,x=>x.status),pl=Object.keys(pc),pv=Object.values(pc);
   replaceChart('projectChart',{type:'doughnut',data:{labels:pl,datasets:[{data:pv,backgroundColor:[COLORS.green,COLORS.amber,COLORS.blue,COLORS.purple,COLORS.slate,COLORS.red],borderColor:'#fff',borderWidth:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:chartLegend()}}});
   const dc=countBy(p,x=>x.situacao),dl=Object.keys(dc),dv=Object.values(dc);
@@ -313,7 +360,7 @@ function renderPlanning(){
   const priority=o=>{const z=norm(o);if(z.includes('plano de trabalho '+analysisYear))return 0;if(z.includes('produto novo'))return 1;return 2};
   const sorted=Object.entries(groups).sort((a,b)=>priority(a[0])-priority(b[0])||b[1]-a[1]).slice(0,3);
   const html=sorted.map(([origin,total],idx)=>{const a=p.filter(x=>(x.origem||'Sem origem')===origin),done=a.filter(x=>x.status==='Concluído').length,rate=pct(done,total),tags=Object.entries(countBy(a,x=>x.status)).map(([s,v])=>`<span class="tag">${esc(s)} · ${v}</span>`).join('');return`<article class="card planning-card ${idx===0?'primary':''}"><div class="plan-label">${esc(origin)}</div><div class="plan-big">${done}<span style="font-size:15px;opacity:.62"> / ${total}</span></div><div class="plan-desc">Projetos concluídos dentro deste grupo de origem.</div><div class="plan-progress"><div style="width:${Math.min(rate,100)}%"></div></div><div class="plan-stat"><span>Execução</span><b>${rate.toFixed(1).replace('.',',')}%</b></div><div class="plan-tags">${tags}</div></article>`}).join('');
-  document.getElementById('planningGrid').innerHTML=html||'<article class="card planning-card">Sem projetos no ano selecionado.</article>'
+  const grid=document.getElementById('planningGrid');grid.className=`planning-grid cols-${Math.max(1,Math.min(sorted.length,3))}`;grid.innerHTML=html||'<article class="card planning-card">Sem projetos no ano selecionado.</article>'
 }
 function renderCalendar(){
   const projects=data.projetos.filter(x=>x.deadlineYear===analysisYear),byMonth={};
