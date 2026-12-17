@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2B24">
+  <meta name="description" content="Carteira de projetos e atividades do Departamento de Estudos Ambientais - DEA/IMESC.">
+  <link rel="icon" type="image/svg+xml" href="./logo-dea-vetorial.svg?v=7">
+  <title>Carteira de Projetos | DEA · IMESC</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg:#f3f7f4;--surface:#fff;--ink:#102a23;--muted:#687c73;--line:#dfe9e4;
+      --forest:#09271f;--forest2:#124b38;--green:#2d8b62;--lime:#b5dd6a;
+      --limeSoft:#edf7da;--amber:#ef9d22;--amberSoft:#fff0d7;--red:#d95d5d;
+      --redSoft:#fde8e7;--blue:#347fc0;--blueSoft:#e9f2fb;--purple:#7557b6;
+      --shadow:0 18px 55px rgba(15,52,39,.09);--radius:22px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}
+    .shell{min-height:100vh}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero{position:relative;overflow:hidden;color:#fff;min-height:410px;padding:24px clamp(18px,4vw,58px) 128px;background:#0b3025}
+    .hero-carousel{position:absolute;inset:-40px -100px;overflow:hidden;opacity:.34;filter:saturate(.88) contrast(.96)}
+    .hero-track{height:100%;display:flex;align-items:center;gap:24px;width:max-content;animation:coverFlow 70s linear infinite}
+    .hero-track img{height:430px;width:auto;border-radius:12px;box-shadow:0 20px 45px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
+    .hero-track img:nth-child(2n){transform:rotate(1.8deg) translateY(17px)}
+    .hero-track img:nth-child(3n){transform:rotate(-2.2deg) translateY(-14px)}
+    @keyframes coverFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .hero-shade{position:absolute;inset:0;background:
+      radial-gradient(circle at 78% 8%,rgba(181,221,106,.25),transparent 31%),
+      linear-gradient(100deg,rgba(4,31,24,.96) 5%,rgba(7,48,35,.89) 48%,rgba(14,74,53,.82));
+      backdrop-filter:blur(.4px)}
+    .hero-shade:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to bottom,#000,transparent 87%)}
+    .hero-inner{max-width:1500px;margin:auto;position:relative;z-index:2}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand-lockup{display:flex;align-items:center;gap:18px;min-width:0}
+    .brand-mark{width:78px;height:78px;background:#fff;border-radius:21px;padding:8px;display:grid;place-items:center;box-shadow:0 15px 40px rgba(0,0,0,.16)}
+    .brand-mark img{width:100%;height:100%;object-fit:contain}.brand-name{font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .update-badge,.data-badge{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:13px;padding:9px 12px;font-size:10.5px;color:#dcebe4}
+    .btn{border:0;background:#fff;color:var(--forest);font-weight:850;border-radius:13px;padding:10px 14px;box-shadow:0 7px 20px rgba(0,0,0,.12)}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .hero-copy{max-width:960px;margin:54px auto 0;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900;color:#d7f1a3}.eyebrow:before{content:"";width:27px;height:2px;background:var(--lime)}
+    .hero h1{font-size:clamp(34px,4.1vw,57px);letter-spacing:-.045em;line-height:1.06;margin:15px auto 0}.hero h1 span{color:#d9f4a5}
+    .subtitle{font-size:14px;color:#d4e2dc;line-height:1.65;margin:17px auto 0;max-width:800px}
+    .page-tabs{position:relative;z-index:4;max-width:1000px;margin:-77px auto 70px;display:flex;justify-content:center;gap:8px;padding:10px}
+    .page-tab{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);backdrop-filter:blur(13px);color:#fff;border-radius:15px;padding:13px 20px;font-weight:800;font-size:12px}
+    .page-tab.active,.page-tab:hover{background:#fff;color:var(--forest)}
+    main{max-width:1500px;margin:auto;padding:0 clamp(15px,3vw,36px) 58px}
+    .overview-toolbar{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:19px 21px;margin-bottom:15px}
+    .toolbar-title h2{font-size:18px;margin:0}.toolbar-title p{margin:5px 0 0;color:var(--muted);font-size:11.5px}
+    .year-control{display:flex;gap:9px;align-items:center}.year-control label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:900}
+    .control{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);outline:none}.control:focus{border-color:#82b6a0;box-shadow:0 0 0 3px rgba(45,139,98,.1)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.kpi{padding:17px;min-height:135px;position:relative;overflow:hidden}
+    .kpi:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-38px;top:-40px;background:linear-gradient(135deg,rgba(181,221,106,.18),transparent)}
+    .kpi-label{font-size:9.8px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--muted)}
+    .kpi-value{font-size:32px;font-weight:900;letter-spacing:-.045em;margin-top:10px;color:var(--forest)}.kpi-note{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+    .kpi.danger .kpi-value{color:#a83f3f}.kpi.warn .kpi-value{color:#9a6518}.kpi.good .kpi-value{color:#19724d}
+    .progress-track{height:7px;border-radius:99px;background:#edf2ef;overflow:hidden;margin-top:11px}.progress-track div{height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:36px 2px 13px}.section-kicker{font-size:9.5px;color:var(--green);font-weight:900;letter-spacing:.14em;text-transform:uppercase}.section-head h2{font-size:23px;margin:5px 0 0;letter-spacing:-.025em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+    .executive{display:grid;grid-template-columns:1.25fr .85fr .85fr;gap:14px}.chart-card{padding:20px}.chart-card h3{font-size:15px;margin:0}.desc{font-size:10.5px;color:var(--muted);margin-top:4px}.chart-wrap{height:290px;margin-top:10px;position:relative}.chart-card.large .chart-wrap{height:310px}
+    .planning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.planning-card{padding:20px}.planning-card.primary{background:linear-gradient(135deg,#0b3025,#18543d);border-color:transparent;color:#fff}
+    .plan-label{font-size:9.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}.primary .plan-label{color:#d4efa1}
+    .plan-big{font-size:38px;font-weight:900;letter-spacing:-.05em;margin-top:7px}.plan-desc{font-size:10.8px;color:var(--muted);margin-top:4px;min-height:31px}.primary .plan-desc{color:#c9ddd4}
+    .plan-progress{height:9px;background:#edf2ef;border-radius:99px;overflow:hidden;margin:16px 0 9px}.primary .plan-progress{background:rgba(255,255,255,.13)}.plan-progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px}
+    .plan-stat{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.primary .plan-stat{color:#d2e0da}.plan-stat b{color:var(--forest)}.primary .plan-stat b{color:#fff}
+    .plan-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.tag{font-size:9.5px;background:#eef3f0;color:#5b7066;border-radius:999px;padding:6px 8px}.primary .tag{background:rgba(255,255,255,.12);color:#e1ece7}
+    .calendar-card{padding:19px}.calendar-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:13px}.calendar-head strong{font-size:13px}.calendar-head span{font-size:10px;color:var(--muted)}
+    .calendar-scroll{overflow-x:auto;padding-bottom:5px}.calendar-grid{display:grid;grid-template-columns:repeat(12,minmax(170px,1fr));gap:9px;min-width:2150px}
+    .month{border:1px solid var(--line);border-radius:15px;background:#fbfdfc;overflow:hidden;min-height:155px}.month-head{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-bottom:1px solid var(--line);background:#f2f7f4}.month-head b{font-size:10px;text-transform:uppercase;letter-spacing:.08em}.month-head span{font-size:10px;color:var(--muted)}
+    .month-list{padding:8px;display:grid;gap:6px}.month-project{border-left:3px solid var(--green);background:#fff;border-radius:9px;padding:7px 8px;font-size:9.6px;line-height:1.35;color:#3f574d}.month-project.done{border-color:#69a07e}.month-project.late{border-color:var(--red);background:#fff8f7}.month-project.attn{border-color:var(--amber);background:#fffaf1}.month-empty{font-size:9.5px;color:#9aacA4;text-align:center;padding:25px 7px}
+    .activity-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:10px}.activity-stat{padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:#fff}.activity-stat small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:850}.activity-stat strong{display:block;font-size:24px;margin-top:3px;color:var(--forest)}
+    .registry{overflow:hidden}.registry-toolbar{padding:15px 17px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.4fr .7fr .7fr .7fr;gap:9px}
+    .table-wrap{overflow:auto;max-height:690px}table{width:100%;border-collapse:collapse;min-width:1220px}th{position:sticky;top:0;background:#f6faf8;z-index:1;text-align:left;padding:12px 14px;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#6b7d76;border-bottom:1px solid var(--line)}td{padding:12px 14px;font-size:11px;line-height:1.45;border-bottom:1px solid #edf2ef;vertical-align:top}tbody tr:hover{background:#fbfdfc}
+    .type-cell{font-weight:850;color:var(--green);white-space:nowrap}.year-chip{display:inline-flex;border-radius:8px;background:#eef3f0;padding:4px 7px;font-size:9px;font-weight:800;color:#496258}.activity-cell{font-weight:750;max-width:440px}.detail-cell{color:var(--muted);max-width:330px}
+    .pill{display:inline-flex;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:850;white-space:nowrap}.pill.ok{background:#e3f5ec;color:#16704d}.pill.run{background:#fff0d7;color:#946313}.pill.late{background:#fde8e7;color:#9e3e3e}.pill.neutral{background:#edf1ef;color:#5d7167}.pill.blue{background:#e9f2fb;color:#346c9b}
+    .table-footer{display:flex;justify-content:space-between;padding:12px 16px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+    .portfolio-head{text-align:center;padding:10px 0 23px}.portfolio-head h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;margin:7px 0}.portfolio-head p{font-size:13px;color:var(--muted);margin:0}.portfolio-stat{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px}.portfolio-stat span{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 17px;color:var(--muted);font-size:11px}.portfolio-stat strong{font-size:18px;color:var(--forest);margin-right:4px}
+    .portfolio-toolbar{display:grid;grid-template-columns:1fr 180px;gap:10px;max-width:880px;margin:0 auto 20px}.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.area-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.area-card summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:13px}.area-card summary::-webkit-details-marker{display:none}.area-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--area) 13%,#fff);color:var(--area);font-size:21px}.area-title{flex:1}.area-title strong{display:block;font-size:14px}.area-title small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.area-body{padding:0 19px 19px}.area-desc{background:#f2f7f4;border-left:3px solid var(--area);border-radius:13px;padding:15px;font-size:11px;line-height:1.65;color:#4c6258}.portfolio-list{display:grid;gap:8px;margin-top:12px}.portfolio-product{border:1px solid var(--line);border-radius:13px;padding:13px}.project-top{display:flex;justify-content:space-between;gap:12px}.project-name{font-size:11.5px;font-weight:800;line-height:1.5}.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.strength{border-top:1px solid #edf2ef;margin-top:10px;padding-top:10px;font-size:10.5px;color:#5c7067;line-height:1.6}.project-link{display:inline-block;margin-top:9px;color:#18724c;font-size:10px;font-weight:850;text-decoration:none}
+    .team-card{margin-top:35px;padding:22px}.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:13px}.team-member{background:#fff;padding:13px 15px}.team-member strong{display:block;font-size:11.5px}.team-member span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+    .error{display:none;background:#fde8e7;color:#923f3f;border:1px solid #f2c8c5;border-radius:13px;padding:11px 13px;margin-bottom:12px;font-size:11px}.error.show{display:block}
+    .loading{position:fixed;inset:0;background:rgba(243,247,244,.75);backdrop-filter:blur(4px);display:none;place-items:center;z-index:999}.loading.show{display:grid}.spinner{width:43px;height:43px;border:4px solid #dbe8e1;border-top-color:var(--green);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:1250px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.executive{grid-template-columns:1fr 1fr}.executive .large{grid-column:1/-1}.planning-grid{grid-template-columns:1fr 1fr}.planning-card:last-child{grid-column:1/-1}.activity-summary{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:820px){.topline{align-items:flex-start}.brand-name{font-size:12px}.actions{max-width:270px}.overview-toolbar{grid-template-columns:1fr}.year-control{justify-content:flex-start}.executive,.planning-grid{grid-template-columns:1fr}.planning-card:last-child{grid-column:auto}.registry-toolbar{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}}
+    @media(max-width:590px){.hero{min-height:420px;padding-bottom:125px}.topline{display:block}.actions{margin-top:13px;justify-content:flex-start;max-width:none}.hero-copy{margin-top:36px}.brand-mark{width:64px;height:64px}.brand-name{font-size:10.5px;white-space:normal}.page-tabs{margin-bottom:58px}.kpi-grid{grid-template-columns:1fr 1fr}.activity-summary{grid-template-columns:1fr 1fr}.registry-toolbar{grid-template-columns:1fr}.portfolio-toolbar{grid-template-columns:1fr}.hero-track img{height:390px}}
+    @media(max-width:410px){.kpi-grid{grid-template-columns:1fr}.activity-summary{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-carousel" aria-hidden="true"><div class="hero-track" id="heroTrack"></div></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="topline">
+        <div class="brand-lockup">
+          <div class="brand-mark"><img src="./logo-dea-vetorial.svg?v=7" alt="Logo DEA"></div>
+          <div class="brand-name">IMESC · Departamento de Estudos Ambientais</div>
+        </div>
+        <div class="actions">
+          <span class="data-badge" id="sourceBadge">Fonte: Google Sheets</span>
+          <span class="update-badge" id="updatedAt">Carregando dados...</span>
+          <button class="btn" id="refreshBtn" onclick="loadData(true)">Atualizar dados</button>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">Carteira · execução · monitoramento</div>
+        <h1>Painel de Acompanhamento <span>da Carteira de Projetos do DEA</span></h1>
+        <div class="subtitle">Visão gerencial dos projetos, demandas, eventos, reuniões e produtos de comunicação do Departamento de Estudos Ambientais.</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="page-tabs" aria-label="Navegação">
+    <button class="page-tab active" data-page="overview" onclick="changePage('overview')">▦ Visão Geral</button>
+    <button class="page-tab" data-page="portfolio" onclick="changePage('portfolio')">✦ Projetos por área temática</button>
+  </nav>
+
+  <main id="overviewPage">
+    <div class="error" id="errorBox"></div>
+
+    <section class="card overview-toolbar">
+      <div class="toolbar-title">
+        <h2>Recorte da análise</h2>
+        <p>O ano selecionado controla a carteira, os indicadores, os gráficos e o planejamento. O calendário usa o ano do prazo previsto.</p>
+      </div>
+      <div class="year-control">
+        <label for="analysisYear">Ano</label>
+        <select id="analysisYear" class="control" onchange="setAnalysisYear(this.value)"></select>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="section-head">
+      <div><div class="section-kicker">Leitura gerencial</div><h2>Visão executiva</h2><p>Situação da carteira e volume das principais atividades institucionais.</p></div>
+    </div>
+    <section class="executive">
+      <article class="card chart-card large"><h3>Atividade institucional</h3><div class="desc">Demandas, eventos e reuniões no ano selecionado.</div><div class="chart-wrap"><canvas id="activityChart"></canvas></div></article>
+      <article class="card chart-card"><h3>Status dos projetos</h3><div class="desc">Composição da carteira do ano.</div><div class="chart-wrap"><canvas id="projectChart"></canvas></div></article>
+      <article class="card chart-card"><h3>Situação dos prazos</h3><div class="desc">Acompanhamento de prazo dos projetos da carteira.</div><div class="chart-wrap"><canvas id="deadlineChart"></canvas></div></article>
+    </section>
+
+    <div class="section-head">
+      <div><div class="section-kicker">Planejamento anual</div><h2>Plano de Trabalho e inovação</h2><p>Execução agrupada pela origem do projeto na carteira selecionada.</p></div>
+    </div>
+    <section class="planning-grid" id="planningGrid"></section>
+
+    <div class="section-head">
+      <div><div class="section-kicker">Agenda de entregas</div><h2>Calendário de projetos</h2><p>Distribuição mensal conforme o campo <b>PRAZO PREVISTO</b>. O calendário não altera o ano de competência do projeto.</p></div>
+    </div>
+    <section class="card calendar-card">
+      <div class="calendar-head"><strong id="calendarTitle">Calendário</strong><span id="calendarNote"></span></div>
+      <div class="calendar-scroll"><div class="calendar-grid" id="calendarGrid"></div></div>
+    </section>
+
+    <div class="section-head">
+      <div><div class="section-kicker">Operação do departamento</div><h2>Registro de atividades</h2><p>Leitura conjunta das abas Estudos e Projetos, Demandas, Eventos, Infográficos Temáticos e Reuniões.</p></div>
+    </div>
+    <section class="activity-summary" id="activitySummary"></section>
+    <section class="card registry">
+      <div class="registry-toolbar">
+        <input id="activitySearch" class="control" type="search" placeholder="Pesquisar atividade, projeto, solicitante..." oninput="renderRegistry()">
+        <select id="activityType" class="control" onchange="renderRegistry()"></select>
+        <select id="activityStatus" class="control" onchange="renderRegistry()"></select>
+        <select id="activityYear" class="control" onchange="renderRegistry()"></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Ano</th><th>Atividade</th><th>Status</th><th>Referência</th><th>Detalhe</th></tr></thead>
+          <tbody id="activityBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="tableCount"></span><span>Dados ao vivo da planilha</span></div>
+    </section>
+
+    <section class="card team-card">
+      <div class="section-kicker">Equipe técnica</div>
+      <h2 style="font-size:20px;margin:5px 0 0">Departamento de Estudos Ambientais</h2>
+      <div class="team-grid">
+        <div class="team-member"><strong>Bruno Silva</strong><span>Chefe do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>André Leal</strong><span>Pesquisador do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>Cristiane Mouzinho</strong><span>Pesquisadora do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>Danyella França</strong><span>Pesquisadora do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>Dayana Maciel</strong><span>Pesquisadora do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>Nivea Karina</strong><span>Pesquisadora do Departamento de Estudos Ambientais</span></div>
+        <div class="team-member"><strong>Ricardo Santana</strong><span>Pesquisador do Departamento de Estudos Ambientais</span></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="portfolioPage" style="display:none">
+    <div class="portfolio-head">
+      <div class="section-kicker">Portfólio de pesquisas e soluções</div>
+      <h2>Projetos do Departamento</h2>
+      <p>Conteúdo alimentado pelas abas Projetos Descrição e Estudos e Projetos.</p>
+      <div class="portfolio-stat" id="portfolioStats"></div>
+    </div>
+    <div class="portfolio-toolbar">
+      <input id="portfolioSearch" class="control" type="search" placeholder="Pesquisar projeto, área temática ou descrição..." oninput="renderPortfolio()">
+      <select id="portfolioYear" class="control" onchange="renderPortfolio()"></select>
+    </div>
+    <div id="portfolioGrid" class="portfolio-grid"></div>
+  </main>
+</div>
+
+<div class="loading" id="loading"><div class="spinner"></div></div>
+
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbywEVbEiDfeWZgp11Qr8WNGIqByX-cVzuQUyGcyvBkhH_mznpFj_Ssvn2LKI7p39qqPnA/exec';
+const CACHE_KEY='dea-dashboard-live-cache-v4';
+const COVER_IMAGES=[
+  'assets/capas/gestao-risco-pindare.webp','assets/capas/focos-3tri-2026.webp',
+  'assets/capas/focos-anual-2025.webp','assets/capas/atividade-pesqueira-raposa.webp',
+  'assets/capas/dinamica-preguicas.webp','assets/capas/desastres-2023.webp',
+  'assets/capas/desastres-2024.webp','assets/capas/vulnerabilidade-paciencia.webp',
+  'assets/capas/cidades-inteligentes.webp','assets/capas/energia-solar.webp'
+];
+const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const COLORS={green:'#2d8b62',lime:'#b5dd6a',amber:'#ef9d22',red:'#d95d5d',blue:'#347fc0',purple:'#7557b6',slate:'#789087',forest:'#09271f'};
+let rawData=null,data=null,analysisYear=null,charts={},requestId=0,allActivities=[];
+
+function clean(v){return v==null?'':String(v).trim()}
+function norm(v){return clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ')}
+function key(v){return norm(v).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
+function esc(v){return clean(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function matrixObjects(m){if(!Array.isArray(m)||!m.length)return[];const h=m[0].map(key);return m.slice(1).filter(r=>r.some(x=>clean(x))).map(r=>{const o={};h.forEach((k,i)=>{if(k)o[k]=r[i]});return o})}
+function n(v){const x=Number(String(v??'').replace(',','.'));return Number.isFinite(x)?x:null}
+function yearFrom(v){const s=clean(v);let m=s.match(/(\d{4})$/);return m?Number(m[1]):null}
+function deadlineParts(v){const s=clean(v);let m=s.match(/^(\d{1,2})\/(\d{4})$/);if(m)return{month:Number(m[1]),year:Number(m[2])};m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return{month:Number(m[2]),year:Number(m[3])};return{month:null,year:yearFrom(s)}}
+function statusGroup(v){const s=norm(v);if(/concluido|entregue|finalizado|publicado/.test(s))return'Concluído';if(/andamento|elaboracao|revisao|analise/.test(s))return'Em andamento';if(/adiado/.test(s))return'Adiado';if(/nao iniciado|sem entregas/.test(s))return'Não iniciado';if(/suspens/.test(s))return'Suspenso';if(/cancel/.test(s))return'Cancelado';return clean(v)||'Sem status'}
+function prazoGroup(v){const s=norm(v);if(s.includes('concluido'))return'Concluído';if(s.includes('atrasado'))return'Atrasado';if(s.includes('atencao'))return'Atenção';if(s.includes('no prazo'))return'No prazo';if(s.includes('sem prazo'))return'Sem prazo';return clean(v)||'Sem situação'}
+function pct(a,b){return b?100*a/b:0}
+function countBy(arr,fn){const o={};arr.forEach(x=>{const k=fn(x);o[k]=(o[k]||0)+1});return o}
+function pillClass(v){const s=norm(v);if(/concluido|entregue|publicado|finalizado/.test(s))return'ok';if(/atrasado/.test(s))return'late';if(/andamento|elaboracao|revisao|adiado|atencao/.test(s))return'run';if(/evento|reuniao/.test(s))return'blue';return'neutral'}
+
+function normalize(payload){
+  const projetos=matrixObjects(payload.projetos).map(r=>{
+    const dp=deadlineParts(r.prazo_previsto);
+    return{
+      id:clean(r.id_projeto),area:clean(r.area_tematica),anoReferencia:n(r.ano_de_referencia),
+      origem:clean(r.origem_planejamento),nome:clean(r.projeto_produto),interesse:clean(r.area_de_interesse),
+      publico:clean(r.publico_alvo),tipo:clean(r.tipo_de_produto),periodicidade:clean(r.periodicidade),
+      status:statusGroup(r.status),etapa:clean(r.etapa_atual),responsavel:clean(r.responsavel),
+      prioridade:clean(r.prioridade),prazo:clean(r.prazo_previsto),
+      anoPrevisto:n(r.ano_previsto_de_entrega)||dp.year,
+      anoCompetencia:n(r.ano_de_competencia)||n(r.ano_de_referencia)||dp.year,
+      dataConclusao:clean(r.data_de_conclusao),anoConclusao:n(r.ano_de_conclusao)||yearFrom(r.data_de_conclusao),
+      situacao:prazoGroup(r.situacao_do_prazo),gargalo:clean(r.dependencia_gargalo),
+      proxima:clean(r.proxima_acao),observacoes:clean(r.observacoes),atualizacao:clean(r.ultima_atualizacao),
+      visibilidade:clean(r.visibilidade),link:clean(r.link),deadlineMonth:dp.month,deadlineYear:dp.year
+    }
+  });
+  const demandas=matrixObjects(payload.demandas).map(r=>({id:clean(r.id_demanda),ano:n(r.ano),nome:clean(r.demanda),solicitante:clean(r.solicitante),tipo:clean(r.tipo_de_demanda),status:statusGroup(r.status),responsavel:clean(r.responsavel),prioridade:clean(r.prioridade),recebimento:clean(r.data_de_recebimento),prazo:clean(r.prazo),conclusao:clean(r.data_de_conclusao),projeto:clean(r.id_projeto_relacionado),observacoes:clean(r.observacoes)}));
+  const eventos=matrixObjects(payload.eventos).map(r=>({id:clean(r.id_evento),ano:n(r.ano),nome:clean(r.eventos),data:clean(r.data),tipo:clean(r.tipo_de_evento),participacao:clean(r.tipo_de_participacao),proponente:clean(r.proponente),instituicoes:clean(r.instituicoes),projeto:clean(r.id_projeto_relacionado),observacoes:clean(r.observacoes)}));
+  const reunioes=matrixObjects(payload.reunioes).map(r=>({id:clean(r.id_reuniao),ano:n(r.ano),data:clean(r.data),nome:clean(r.reuniao),tipo:clean(r.tipo),instituicoes:clean(r.instituicoes_participantes),projeto:clean(r.id_projeto_relacionado),encaminhamentos:clean(r.encaminhamentos),observacoes:clean(r.observacoes)}));
+  const infograficos=matrixObjects(payload.infograficos).map(r=>({nome:clean(r.infograficos_tematicos),status:clean(r.status)}));
+  const descricoes=matrixObjects(payload.projetosDescricao).map(r=>({area:clean(r.area_tematica),descricaoArea:clean(r.descricao_da_area),id:clean(r.id_projeto),nome:clean(r.projeto),descricaoProjeto:clean(r.descricao_do_projeto),pontos:clean(r.pontos_fortes)})).filter(d=>{const a=norm(d.area),nome=norm(d.nome),id=norm(d.id);return !a.startsWith('novos projetos cadastrados')&&nome!=='projeto'&&id!=='id_projeto'&&(d.nome||d.id);});
+  return{projetos,demandas,eventos,reunioes,infograficos,descricoes,atualizadoEm:payload.atualizadoEm||'—'}
+}
+
+function buildHero(){
+  const track=document.getElementById('heroTrack');
+  const imgs=[...COVER_IMAGES,...COVER_IMAGES];
+  track.innerHTML=imgs.map(src=>`<img src="${src}" alt="">`).join('');
+}
+function availableYears(){
+  const ys=new Set();
+  data.projetos.forEach(x=>{if(x.anoCompetencia)ys.add(x.anoCompetencia);if(x.deadlineYear)ys.add(x.deadlineYear)});
+  data.demandas.forEach(x=>x.ano&&ys.add(x.ano));data.eventos.forEach(x=>x.ano&&ys.add(x.ano));data.reunioes.forEach(x=>x.ano&&ys.add(x.ano));
+  return[...ys].sort((a,b)=>a-b)
+}
+function setupYears(){
+  const years=availableYears(),current=new Date().getFullYear();
+  analysisYear=years.includes(current)?current:(years.at(-1)||current);
+  document.getElementById('analysisYear').innerHTML=years.map(y=>`<option value="${y}" ${y===analysisYear?'selected':''}>${y}</option>`).join('');
+  const opts='<option value="">Todos os anos</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  document.getElementById('activityYear').innerHTML=opts;
+  document.getElementById('activityYear').value=String(analysisYear);
+  document.getElementById('portfolioYear').innerHTML=opts;
+}
+function setAnalysisYear(v){analysisYear=Number(v);const ay=document.getElementById('activityYear');if(ay)ay.value=String(analysisYear);renderOverview();renderRegistry()}
+
+function scopeProjects(){return data.projetos.filter(x=>x.anoCompetencia===analysisYear)}
+function kpi(label,value,note,cls=''){return`<article class="card kpi ${cls}"><div class="kpi-label">${esc(label)}</div><div class="kpi-value">${esc(value)}</div><div class="kpi-note">${esc(note)}</div></article>`}
+function renderKPIs(){
+  const p=scopeProjects(),done=p.filter(x=>x.status==='Concluído').length,running=p.filter(x=>x.status==='Em andamento').length,late=p.filter(x=>x.situacao==='Atrasado').length,notDone=p.length-done,rate=pct(done,p.length);
+  document.getElementById('kpiGrid').innerHTML=[
+    kpi('Carteira do ano',p.length,`Projetos com ano de competência ${analysisYear}`),
+    kpi('Concluídos',done,'Status atual da carteira','good'),
+    kpi('Em andamento',running,'Projetos em execução'),
+    kpi('Não entregues',notDone,'Inclui andamento, adiados e não iniciados','warn'),
+    kpi('Atrasados',late,'Conforme situação do prazo','danger'),
+    `<article class="card kpi good"><div class="kpi-label">Taxa de execução</div><div class="kpi-value">${rate.toFixed(1).replace('.',',')}%</div><div class="kpi-note">${done} de ${p.length} concluídos</div><div class="progress-track"><div style="width:${Math.min(rate,100)}%"></div></div></article>`
+  ].join('')
+}
+const centerText={id:'centerText',afterDraw(chart){if(chart.config.type!=='doughnut')return;const ds=chart.data.datasets[0];const total=ds.data.reduce((a,b)=>a+Number(b||0),0);const {ctx,chartArea:{left,right,top,bottom}}=chart;ctx.save();ctx.textAlign='center';ctx.fillStyle=COLORS.forest;ctx.font='900 26px Inter,system-ui,sans-serif';ctx.fillText(total,(left+right)/2,(top+bottom)/2-1);ctx.fillStyle='#75867f';ctx.font='700 9px Inter,system-ui,sans-serif';ctx.fillText('REGISTROS',(left+right)/2,(top+bottom)/2+16);ctx.restore()}};
+if(window.Chart)Chart.register(centerText);
+function chartLegend(){return{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:7,boxHeight:7,padding:13,color:'#63766e',font:{size:9,weight:'700'}}}}
+function replaceChart(id,cfg){if(!window.Chart)return;if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+function renderCharts(){
+  const p=scopeProjects();
+  const ds=data.demandas.filter(x=>x.ano===analysisYear).length,es=data.eventos.filter(x=>x.ano===analysisYear).length,rs=data.reunioes.filter(x=>x.ano===analysisYear).length;
+  replaceChart('activityChart',{type:'bar',data:{labels:['Demandas','Eventos','Reuniões'],datasets:[{label:String(analysisYear),data:[ds,es,rs],backgroundColor:[COLORS.green,COLORS.blue,COLORS.purple],borderRadius:10,maxBarThickness:72}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#50655c',font:{size:10,weight:'700'}}},y:{beginAtZero:true,border:{display:false},grid:{color:'#e8efeb'},ticks:{precision:0,color:'#7a8c84',font:{size:9}}}}}});
+  const pc=countBy(p,x=>x.status),pl=Object.keys(pc),pv=Object.values(pc);
+  replaceChart('projectChart',{type:'doughnut',data:{labels:pl,datasets:[{data:pv,backgroundColor:[COLORS.green,COLORS.amber,COLORS.blue,COLORS.purple,COLORS.slate,COLORS.red],borderColor:'#fff',borderWidth:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:chartLegend()}}});
+  const dc=countBy(p,x=>x.situacao),dl=Object.keys(dc),dv=Object.values(dc);
+  replaceChart('deadlineChart',{type:'doughnut',data:{labels:dl,datasets:[{data:dv,backgroundColor:dl.map(x=>x==='Atrasado'?COLORS.red:x==='Atenção'?COLORS.amber:x==='Concluído'?COLORS.green:x==='No prazo'?COLORS.blue:COLORS.slate),borderColor:'#fff',borderWidth:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:chartLegend()}}})
+}
+function renderPlanning(){
+  const p=scopeProjects(),groups=countBy(p,x=>x.origem||'Sem origem');
+  const priority=o=>{const z=norm(o);if(z.includes('plano de trabalho '+analysisYear))return 0;if(z.includes('produto novo'))return 1;return 2};
+  const sorted=Object.entries(groups).sort((a,b)=>priority(a[0])-priority(b[0])||b[1]-a[1]).slice(0,3);
+  const html=sorted.map(([origin,total],idx)=>{const a=p.filter(x=>(x.origem||'Sem origem')===origin),done=a.filter(x=>x.status==='Concluído').length,rate=pct(done,total),tags=Object.entries(countBy(a,x=>x.status)).map(([s,v])=>`<span class="tag">${esc(s)} · ${v}</span>`).join('');return`<article class="card planning-card ${idx===0?'primary':''}"><div class="plan-label">${esc(origin)}</div><div class="plan-big">${done}<span style="font-size:15px;opacity:.62"> / ${total}</span></div><div class="plan-desc">Projetos concluídos dentro deste grupo de origem.</div><div class="plan-progress"><div style="width:${Math.min(rate,100)}%"></div></div><div class="plan-stat"><span>Execução</span><b>${rate.toFixed(1).replace('.',',')}%</b></div><div class="plan-tags">${tags}</div></article>`}).join('');
+  document.getElementById('planningGrid').innerHTML=html||'<article class="card planning-card">Sem projetos no ano selecionado.</article>'
+}
+function renderCalendar(){
+  const projects=data.projetos.filter(x=>x.deadlineYear===analysisYear),byMonth={};
+  projects.forEach(x=>{if(x.deadlineMonth)(byMonth[x.deadlineMonth]||=[]).push(x)});
+  document.getElementById('calendarTitle').textContent=`Prazos previstos em ${analysisYear}`;
+  document.getElementById('calendarNote').textContent=`${projects.length} projeto(s) com prazo informado neste ano`;
+  document.getElementById('calendarGrid').innerHTML=MONTHS.map((m,i)=>{const a=(byMonth[i+1]||[]).sort((x,y)=>x.nome.localeCompare(y.nome,'pt-BR'));return`<div class="month"><div class="month-head"><b>${m}</b><span>${a.length}</span></div><div class="month-list">${a.length?a.map(x=>`<div class="month-project ${x.situacao==='Atrasado'?'late':x.situacao==='Atenção'?'attn':x.status==='Concluído'?'done':''}" title="${esc(x.id+' · '+x.status)}">${esc(x.nome)}</div>`).join(''):'<div class="month-empty">Sem prazo registrado</div>'}</div></div>`}).join('')
+}
+
+function buildActivities(){
+  allActivities=[];
+  data.projetos.forEach(x=>allActivities.push({tipo:'Estudos e Projetos',ano:x.anoCompetencia,nome:x.nome,status:x.status,ref:[x.id,x.prazo&&'Prazo '+x.prazo].filter(Boolean).join(' · '),detalhe:[x.etapa,x.responsavel,x.gargalo].filter(Boolean).join(' · ')}));
+  data.demandas.forEach(x=>allActivities.push({tipo:'Demandas',ano:x.ano,nome:x.nome,status:x.status,ref:x.solicitante?`Solicitante: ${x.solicitante}`:x.id,detalhe:[x.tipo,x.responsavel,x.prazo&&'Prazo '+x.prazo].filter(Boolean).join(' · ')}));
+  data.eventos.forEach(x=>allActivities.push({tipo:'Eventos',ano:x.ano,nome:x.nome,status:'Evento',ref:x.data||x.id,detalhe:[x.tipo,x.participacao,x.instituicoes].filter(Boolean).join(' · ')}));
+  data.reunioes.forEach(x=>allActivities.push({tipo:'Reuniões',ano:x.ano,nome:x.nome,status:'Reunião',ref:x.data||x.id,detalhe:[x.tipo,x.instituicoes,x.encaminhamentos].filter(Boolean).join(' · ')}));
+  data.infograficos.forEach(x=>allActivities.push({tipo:'Infográficos Temáticos',ano:null,nome:x.nome,status:x.status,ref:'Ano não informado na aba',detalhe:'Comunicação temática'}))
+}
+function setupRegistryFilters(){
+  const types=[...new Set(allActivities.map(x=>x.tipo))];
+  document.getElementById('activityType').innerHTML='<option value="">Todos os tipos</option>'+types.map(x=>`<option>${esc(x)}</option>`).join('');
+  const st=[...new Set(allActivities.map(x=>x.status))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  document.getElementById('activityStatus').innerHTML='<option value="">Todos os status</option>'+st.map(x=>`<option>${esc(x)}</option>`).join('');
+}
+function renderActivitySummary(){
+  const specs=[
+    ['Estudos e Projetos',data.projetos.filter(x=>x.anoCompetencia===analysisYear).length],
+    ['Demandas',data.demandas.filter(x=>x.ano===analysisYear).length],
+    ['Eventos',data.eventos.filter(x=>x.ano===analysisYear).length],
+    ['Reuniões',data.reunioes.filter(x=>x.ano===analysisYear).length],
+    ['Infográficos',data.infograficos.length]
+  ];
+  document.getElementById('activitySummary').innerHTML=specs.map(([l,v])=>`<div class="activity-stat"><small>${esc(l)}</small><strong>${v}</strong></div>`).join('')
+}
+function renderRegistry(){
+  const q=norm(document.getElementById('activitySearch').value),type=document.getElementById('activityType').value,status=document.getElementById('activityStatus').value,yr=document.getElementById('activityYear').value;
+  let items=allActivities.filter(x=>(!type||x.tipo===type)&&(!status||x.status===status)&&(!yr||String(x.ano)===yr||x.ano==null)&&(!q||norm([x.tipo,x.nome,x.status,x.ref,x.detalhe].join(' ')).includes(q)));
+  const body=document.getElementById('activityBody');
+  body.innerHTML=items.length?items.map(x=>`<tr><td class="type-cell">${esc(x.tipo)}</td><td><span class="year-chip">${esc(x.ano||'—')}</span></td><td class="activity-cell">${esc(x.nome)}</td><td><span class="pill ${pillClass(x.status)}">${esc(x.status)}</span></td><td class="detail-cell">${esc(x.ref||'—')}</td><td class="detail-cell">${esc(x.detalhe||'—')}</td></tr>`).join(''):'<tr><td colspan="6" style="padding:30px;text-align:center;color:#73857e">Nenhum registro corresponde aos filtros.</td></tr>';
+  document.getElementById('tableCount').textContent=`${items.length} registro(s) exibido(s) de ${allActivities.length}`
+}
+
+const AREA_COLORS=['#247454','#287ea0','#8355bd','#5069bd','#167d8b','#9a60b8','#bb6736','#5d8b38','#2c7666','#476978'];
+function portfolioGroups(){
+  const pmap=new Map(data.projetos.map(x=>[x.id,x])),map=new Map();
+  data.descricoes.forEach(d=>{if(!d.area&&!d.nome)return;const p=pmap.get(d.id)||{};const area=d.area||p.area||'Sem área temática';if(!map.has(area))map.set(area,{area,descricao:d.descricaoArea||'',items:[]});const g=map.get(area);if(!g.descricao&&d.descricaoArea)g.descricao=d.descricaoArea;g.items.push({id:d.id,nome:d.nome||p.nome,descricao:d.descricaoProjeto,pontos:d.pontos,ano:p.anoCompetencia||p.anoReferencia,status:p.status||'Portfólio descritivo',interesse:p.interesse,link:p.link})});
+  return[...map.values()].sort((a,b)=>a.area.localeCompare(b.area,'pt-BR'))
+}
+function renderPortfolio(){
+  const q=norm(document.getElementById('portfolioSearch').value),yr=document.getElementById('portfolioYear').value,groups=portfolioGroups(),all=groups.flatMap(g=>g.items),done=all.filter(x=>x.status==='Concluído').length;
+  document.getElementById('portfolioStats').innerHTML=`<span><strong>${groups.length}</strong> áreas temáticas</span><span><strong>${all.length}</strong> projetos / produtos</span><span><strong>${done}</strong> concluídos</span>`;
+  const visible=groups.map(g=>({...g,items:g.items.filter(x=>(!yr||String(x.ano)===yr)&&(!q||norm([g.area,g.descricao,x.nome,x.descricao,x.pontos,x.interesse,x.status].join(' ')).includes(q)))})).filter(g=>g.items.length);
+  document.getElementById('portfolioGrid').innerHTML=visible.map((g,idx)=>{const color=AREA_COLORS[idx%AREA_COLORS.length];return`<details class="area-card" style="--area:${color}" ${q||yr?'open':''}><summary><span class="area-dot">◆</span><span class="area-title"><strong>${esc(g.area)}</strong><small>${g.items.length} projeto(s) neste filtro</small></span><span>⌄</span></summary><div class="area-body"><div class="area-desc">${esc(g.descricao||'Descrição da área ainda não cadastrada.')}</div><div class="portfolio-list">${g.items.map(x=>`<article class="portfolio-product"><div class="project-top"><div class="project-name">${esc(x.nome||'Projeto sem nome')}</div><span class="year-chip">${esc(x.ano||'—')}</span></div><div class="project-meta"><span class="pill ${pillClass(x.status)}">${esc(x.status)}</span>${x.interesse?`<span class="year-chip">${esc(x.interesse)}</span>`:''}</div>${x.descricao?`<div class="strength">${esc(x.descricao)}</div>`:''}${x.pontos?`<div class="strength"><b>Pontos fortes:</b> ${esc(x.pontos)}</div>`:''}${x.link?`<a class="project-link" href="${esc(x.link)}" target="_blank" rel="noopener">Abrir plataforma ↗</a>`:''}</article>`).join('')}</div></div></details>`}).join('')||'<div class="card" style="padding:28px;text-align:center;color:#73857e">Nenhum projeto corresponde aos filtros.</div>'
+}
+
+function renderOverview(){renderKPIs();renderCharts();renderPlanning();renderCalendar();renderActivitySummary()}
+function renderAll(payload,fromCache=false){
+  rawData=payload;data=normalize(payload);setupYears();buildActivities();setupRegistryFilters();renderOverview();renderRegistry();renderPortfolio();
+  document.getElementById('updatedAt').textContent=(fromCache?'Cache local · ':'Atualizado: ')+data.atualizadoEm;
+  document.getElementById('sourceBadge').textContent=fromCache?'Fonte: cache da última consulta':'Fonte: Google Sheets · ao vivo'
+}
+function setLoading(v){document.getElementById('loading').classList.toggle('show',v);document.getElementById('refreshBtn').disabled=v}
+function showError(msg){const e=document.getElementById('errorBox');e.textContent=msg;e.classList.toggle('show',!!msg)}
+function loadData(manual=false){
+  showError('');setLoading(true);
+  const cb='deaDashboardCallback_'+Date.now()+'_'+(++requestId),s=document.createElement('script');let finished=false;
+  const cleanup=()=>{if(finished)return;finished=true;clearTimeout(timer);try{delete window[cb]}catch(_){window[cb]=undefined}s.remove();setLoading(false)};
+  window[cb]=payload=>{cleanup();if(!payload||payload.ok===false){fallback(payload&&payload.error?payload.error:'Resposta inválida.');return}const live=payload.data||payload;try{localStorage.setItem(CACHE_KEY,JSON.stringify(live))}catch(_){}renderAll(live,false)};
+  s.onerror=()=>{cleanup();fallback('Não foi possível acessar a API do Apps Script.')};
+  s.src=API_URL+(API_URL.includes('?')?'&':'?')+'callback='+encodeURIComponent(cb)+'&_='+Date.now();s.async=true;document.body.appendChild(s);
+  const timer=setTimeout(()=>{cleanup();fallback('Tempo limite ao consultar a planilha.')},20000)
+}
+function fallback(msg){
+  let cached=null;try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(_){}
+  if(cached){showError(msg+' Exibindo a última consulta armazenada neste navegador.');renderAll(cached,true)}
+  else showError(msg+' Não há cópia local disponível. Verifique a implantação do Apps Script.')
+}
+function changePage(page){document.getElementById('overviewPage').style.display=page==='overview'?'block':'none';document.getElementById('portfolioPage').style.display=page==='portfolio'?'block':'none';document.querySelectorAll('.page-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='portfolio')renderPortfolio();window.scrollTo({top:0,behavior:'smooth'})}
+
+buildHero();
+loadData();
+</script>
+</body>
+</html>
