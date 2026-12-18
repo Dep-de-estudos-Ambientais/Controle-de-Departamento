@@ -76,8 +76,12 @@
     .type-cell{font-weight:850;color:var(--green);white-space:nowrap}.year-chip{display:inline-flex;border-radius:8px;background:#eef3f0;padding:4px 7px;font-size:9px;font-weight:800;color:#496258}.activity-cell{font-weight:750;max-width:440px}.detail-cell{color:var(--muted);max-width:330px}
     .pill{display:inline-flex;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:850;white-space:nowrap}.pill.ok{background:#e3f5ec;color:#16704d}.pill.run{background:#fff0d7;color:#946313}.pill.late{background:#fde8e7;color:#9e3e3e}.pill.neutral{background:#edf1ef;color:#5d7167}.pill.blue{background:#e9f2fb;color:#346c9b}
     .table-footer{display:flex;justify-content:space-between;padding:12px 16px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
-    .portfolio-head{text-align:left;padding:0 2px 23px}.portfolio-head h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;margin:7px 0}.portfolio-head p{font-size:13px;color:var(--muted);margin:0}.portfolio-stat{display:flex;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin-top:20px}.portfolio-stat span{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 17px;color:var(--muted);font-size:11px}.portfolio-stat strong{font-size:18px;color:var(--forest);margin-right:4px}
-    .portfolio-toolbar{display:grid;grid-template-columns:1fr 220px;gap:10px;max-width:none;margin:0 0 20px}.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.area-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.area-card summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:13px}.area-card summary::-webkit-details-marker{display:none}.area-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--area) 13%,#fff);color:var(--area);font-size:21px}.area-title{flex:1}.area-title strong{display:block;font-size:14px}.area-title small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.area-body{padding:0 19px 19px}.area-desc{background:#f2f7f4;border-left:3px solid var(--area);border-radius:13px;padding:15px;font-size:11px;line-height:1.65;color:#4c6258}.portfolio-list{display:grid;gap:8px;margin-top:12px}.portfolio-product{border:1px solid var(--line);border-radius:13px;padding:13px}.project-top{display:flex;justify-content:space-between;gap:12px}.project-name{font-size:11.5px;font-weight:800;line-height:1.5}.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.strength{border-top:1px solid #edf2ef;margin-top:10px;padding-top:10px;font-size:10.5px;color:#5c7067;line-height:1.6}.project-link{display:inline-block;margin-top:9px;color:#18724c;font-size:10px;font-weight:850;text-decoration:none}
+    .portfolio-head{text-align:left;padding:0 2px 23px}.portfolio-head h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;margin:7px 0}.portfolio-head p{font-size:13px;color:var(--muted);margin:0}
+    .portfolio-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:22px}
+    .portfolio-stat span{min-height:92px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 20px;color:var(--muted);display:flex;align-items:flex-end;gap:9px;box-shadow:0 10px 28px rgba(15,52,39,.055)}
+    .portfolio-stat strong{font-size:29px;line-height:1;color:var(--forest);letter-spacing:-.045em}
+    .portfolio-stat small{font-size:10.5px;line-height:1.35;font-weight:700;color:var(--muted);padding-bottom:2px}
+    .portfolio-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;width:100%;max-width:none;margin:0 0 20px}.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.area-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.area-card summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:13px}.area-card summary::-webkit-details-marker{display:none}.area-dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--area) 13%,#fff);color:var(--area);font-size:21px}.area-title{flex:1}.area-title strong{display:block;font-size:14px}.area-title small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.area-body{padding:0 19px 19px}.area-desc{background:#f2f7f4;border-left:3px solid var(--area);border-radius:13px;padding:15px;font-size:11px;line-height:1.65;color:#4c6258}.portfolio-list{display:grid;gap:8px;margin-top:12px}.portfolio-product{border:1px solid var(--line);border-radius:13px;padding:13px}.project-top{display:flex;justify-content:space-between;gap:12px}.project-name{font-size:11.5px;font-weight:800;line-height:1.5}.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.strength{border-top:1px solid #edf2ef;margin-top:10px;padding-top:10px;font-size:10.5px;color:#5c7067;line-height:1.6}.project-link{display:inline-block;margin-top:9px;color:#18724c;font-size:10px;font-weight:850;text-decoration:none}
     .team-card{margin-top:35px;padding:22px}.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:13px}.team-member{background:#fff;padding:13px 15px}.team-member strong{display:block;font-size:11.5px}.team-member span{font-size:10px;color:var(--muted);display:block;margin-top:2px}
     .project-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,28,22,.58);backdrop-filter:blur(7px)}
     .project-modal.show{display:flex}.project-modal-panel{width:min(980px,96vw);max-height:min(82vh,820px);overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 90px rgba(4,31,24,.28);display:flex;flex-direction:column}
@@ -87,8 +91,10 @@
     .error{display:none;background:#fde8e7;color:#923f3f;border:1px solid #f2c8c5;border-radius:13px;padding:11px 13px;margin-bottom:12px;font-size:11px}.error.show{display:block}
     .loading{position:fixed;inset:0;background:rgba(243,247,244,.75);backdrop-filter:blur(4px);display:none;place-items:center;z-index:999}.loading.show{display:grid}.spinner{width:43px;height:43px;border:4px solid #dbe8e1;border-top-color:var(--green);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:980px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.executive{grid-template-columns:1fr 1fr}.executive .large{grid-column:1/-1}.activity-summary{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:820px){.topline{align-items:flex-start}.brand-name{font-size:12px}.actions{max-width:270px}.overview-toolbar{grid-template-columns:1fr}.year-control{justify-content:flex-start}.executive,.planning-grid,.planning-grid.cols-1,.planning-grid.cols-2,.planning-grid.cols-3{grid-template-columns:1fr}.registry-toolbar{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.modal-project{grid-template-columns:1fr}.modal-project-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:9px}}
-    @media(max-width:590px){.hero{min-height:420px;padding-bottom:125px}.topline{display:block}.actions{margin-top:13px;justify-content:flex-start;max-width:none}.hero-copy{margin-top:36px}.brand-mark{width:64px;height:64px}.brand-name{font-size:10.5px;white-space:normal}.page-tabs{margin-bottom:58px}.kpi-grid{grid-template-columns:1fr 1fr}.activity-summary{grid-template-columns:1fr 1fr}.registry-toolbar{grid-template-columns:1fr}.portfolio-toolbar{grid-template-columns:1fr}.hero-track img{height:390px}}
+    @media(max-width:820px){.portfolio-stat{grid-template-columns:1fr 1fr}.portfolio-stat span:last-child{grid-column:1/-1}
+.topline{align-items:flex-start}.brand-name{font-size:12px}.actions{max-width:270px}.overview-toolbar{grid-template-columns:1fr}.year-control{justify-content:flex-start}.executive,.planning-grid,.planning-grid.cols-1,.planning-grid.cols-2,.planning-grid.cols-3{grid-template-columns:1fr}.registry-toolbar{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.modal-project{grid-template-columns:1fr}.modal-project-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:9px}}
+    @media(max-width:590px){.portfolio-stat{grid-template-columns:1fr}.portfolio-stat span:last-child{grid-column:auto}
+.hero{min-height:420px;padding-bottom:125px}.topline{display:block}.actions{margin-top:13px;justify-content:flex-start;max-width:none}.hero-copy{margin-top:36px}.brand-mark{width:64px;height:64px}.brand-name{font-size:10.5px;white-space:normal}.page-tabs{margin-bottom:58px}.kpi-grid{grid-template-columns:1fr 1fr}.activity-summary{grid-template-columns:1fr 1fr}.registry-toolbar{grid-template-columns:1fr}.portfolio-toolbar{grid-template-columns:1fr}.hero-track img{height:390px}}
     @media(max-width:410px){.kpi-grid{grid-template-columns:1fr}.activity-summary{grid-template-columns:1fr}}
   </style>
 </head>
@@ -272,7 +278,18 @@ function normalize(payload){
   const eventos=matrixObjects(payload.eventos).map(r=>({id:clean(r.id_evento),ano:n(r.ano),nome:clean(r.eventos),data:clean(r.data),tipo:clean(r.tipo_de_evento),participacao:clean(r.tipo_de_participacao),proponente:clean(r.proponente),instituicoes:clean(r.instituicoes),projeto:clean(r.id_projeto_relacionado),observacoes:clean(r.observacoes)}));
   const reunioes=matrixObjects(payload.reunioes).map(r=>({id:clean(r.id_reuniao),ano:n(r.ano),data:clean(r.data),nome:clean(r.reuniao),tipo:clean(r.tipo),instituicoes:clean(r.instituicoes_participantes),projeto:clean(r.id_projeto_relacionado),encaminhamentos:clean(r.encaminhamentos),observacoes:clean(r.observacoes)}));
   const infograficos=matrixObjects(payload.infograficos).map(r=>({nome:clean(r.infograficos_tematicos),status:clean(r.status)}));
-  const descricoes=matrixObjects(payload.projetosDescricao).map(r=>({area:clean(r.area_tematica),descricaoArea:clean(r.descricao_da_area),id:clean(r.id_projeto),nome:clean(r.projeto),descricaoProjeto:clean(r.descricao_do_projeto),pontos:clean(r.pontos_fortes)})).filter(d=>{const a=norm(d.area),nome=norm(d.nome),id=norm(d.id);return !a.startsWith('novos projetos cadastrados')&&nome!=='projeto'&&id!=='id_projeto'&&(d.nome||d.id);});
+  const descricaoMatrix=(payload.projetosDescricao||[]).map(row=>Array.isArray(row)?row.slice(0,6):row);
+  const descricoes=matrixObjects(descricaoMatrix)
+    .map(r=>({area:clean(r.area_tematica),descricaoArea:clean(r.descricao_da_area),id:clean(r.id_projeto),nome:clean(r.projeto),descricaoProjeto:clean(r.descricao_do_projeto),pontos:clean(r.pontos_fortes)}))
+    .filter(d=>{
+      const a=norm(d.area),nome=norm(d.nome),id=norm(d.id);
+      return !!d.nome &&
+        !!d.area &&
+        a!=='area tematica' &&
+        !a.startsWith('novos projetos cadastrados') &&
+        nome!=='projeto' &&
+        id!=='id_projeto';
+    });
   return{projetos,demandas,eventos,reunioes,infograficos,descricoes,atualizadoEm:payload.atualizadoEm||'—'}
 }
 
@@ -414,15 +431,110 @@ function renderRegistry(){
 
 const AREA_COLORS=['#247454','#287ea0','#8355bd','#5069bd','#167d8b','#9a60b8','#bb6736','#5d8b38','#2c7666','#476978'];
 function portfolioGroups(){
-  const pmap=new Map(data.projetos.map(x=>[x.id,x])),map=new Map();
-  data.descricoes.forEach(d=>{if(!d.area&&!d.nome)return;const p=pmap.get(d.id)||{};const area=d.area||p.area||'Sem área temática';if(!map.has(area))map.set(area,{area,descricao:d.descricaoArea||'',items:[]});const g=map.get(area);if(!g.descricao&&d.descricaoArea)g.descricao=d.descricaoArea;g.items.push({id:d.id,nome:d.nome||p.nome,descricao:d.descricaoProjeto,pontos:d.pontos,ano:p.anoCompetencia||p.anoReferencia,status:p.status||'Portfólio descritivo',interesse:p.interesse,link:p.link})});
-  return[...map.values()].sort((a,b)=>a.area.localeCompare(b.area,'pt-BR'))
+  const pmap=new Map(data.projetos.map(x=>[x.id,x]));
+  const map=new Map();
+  const seen=new Set();
+
+  data.descricoes.forEach(d=>{
+    if(!d.nome||!d.area)return;
+
+    const p=d.id?pmap.get(d.id):null;
+    const dedupeKey=d.id?`id:${d.id}`:`legacy:${norm(d.area)}|${norm(d.nome)}`;
+    if(seen.has(dedupeKey))return;
+    seen.add(dedupeKey);
+
+    const area=(p&&p.area)||d.area||'Sem área temática';
+
+    if(!map.has(area)){
+      map.set(area,{area,descricao:'',items:[]});
+    }
+
+    const g=map.get(area);
+    if(!g.descricao&&d.descricaoArea)g.descricao=d.descricaoArea;
+
+    g.items.push({
+      id:d.id,
+      linked:!!p,
+      nome:(p&&p.nome)||d.nome,
+      descricao:d.descricaoProjeto,
+      pontos:d.pontos,
+      ano:p?(p.anoCompetencia||p.anoReferencia):null,
+      status:p?p.status:'Portfólio descritivo',
+      interesse:p?p.interesse:'',
+      link:p?p.link:''
+    });
+  });
+
+  return[...map.values()]
+    .map(g=>({...g,items:g.items.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))}))
+    .sort((a,b)=>a.area.localeCompare(b.area,'pt-BR'));
 }
+
 function renderPortfolio(){
-  const q=norm(document.getElementById('portfolioSearch').value),yr=document.getElementById('portfolioYear').value,groups=portfolioGroups(),all=groups.flatMap(g=>g.items),done=all.filter(x=>x.status==='Concluído').length;
-  document.getElementById('portfolioStats').innerHTML=`<span><strong>${groups.length}</strong> áreas temáticas</span><span><strong>${all.length}</strong> projetos / produtos</span><span><strong>${done}</strong> concluídos</span>`;
-  const visible=groups.map(g=>({...g,items:g.items.filter(x=>(!yr||String(x.ano)===yr)&&(!q||norm([g.area,g.descricao,x.nome,x.descricao,x.pontos,x.interesse,x.status].join(' ')).includes(q)))})).filter(g=>g.items.length);
-  document.getElementById('portfolioGrid').innerHTML=visible.map((g,idx)=>{const color=AREA_COLORS[idx%AREA_COLORS.length];return`<details class="area-card" style="--area:${color}" ${q||yr?'open':''}><summary><span class="area-dot">◆</span><span class="area-title"><strong>${esc(g.area)}</strong><small>${g.items.length} projeto(s) neste filtro</small></span><span>⌄</span></summary><div class="area-body"><div class="area-desc">${esc(g.descricao||'Descrição da área ainda não cadastrada.')}</div><div class="portfolio-list">${g.items.map(x=>`<article class="portfolio-product"><div class="project-top"><div class="project-name">${esc(x.nome||'Projeto sem nome')}</div><span class="year-chip">${esc(x.ano||'—')}</span></div><div class="project-meta"><span class="pill ${pillClass(x.status)}">${esc(x.status)}</span>${x.interesse?`<span class="year-chip">${esc(x.interesse)}</span>`:''}</div>${x.descricao?`<div class="strength">${esc(x.descricao)}</div>`:''}${x.pontos?`<div class="strength"><b>Pontos fortes:</b> ${esc(x.pontos)}</div>`:''}${x.link?`<a class="project-link" href="${esc(x.link)}" target="_blank" rel="noopener">Abrir plataforma ↗</a>`:''}</article>`).join('')}</div></div></details>`}).join('')||'<div class="card" style="padding:28px;text-align:center;color:#73857e">Nenhum projeto corresponde aos filtros.</div>'
+  const q=norm(document.getElementById('portfolioSearch').value);
+  const yr=document.getElementById('portfolioYear').value;
+  const groups=portfolioGroups();
+
+  const visible=groups
+    .map(g=>({
+      ...g,
+      items:g.items.filter(x=>{
+        const yearOk=!yr||String(x.ano)===yr;
+        const searchOk=!q||norm([
+          g.area,g.descricao,x.nome,x.descricao,x.pontos,
+          x.interesse,x.status,x.id
+        ].join(' ')).includes(q);
+        return yearOk&&searchOk;
+      })
+    }))
+    .filter(g=>g.items.length);
+
+  const filteredItems=visible.flatMap(g=>g.items);
+  const done=filteredItems.filter(x=>x.status==='Concluído').length;
+
+  document.getElementById('portfolioStats').innerHTML=`
+    <span><strong>${visible.length}</strong><small>áreas temáticas</small></span>
+    <span><strong>${filteredItems.length}</strong><small>projetos / produtos</small></span>
+    <span><strong>${done}</strong><small>concluídos</small></span>`;
+
+  document.getElementById('portfolioGrid').innerHTML=visible.map((g,idx)=>{
+    const color=AREA_COLORS[idx%AREA_COLORS.length];
+    const linked=g.items.filter(x=>x.linked).length;
+    const legacy=g.items.length-linked;
+    const suffix=legacy&&!yr
+      ? ` · ${legacy} item(ns) históricos/descritivos`
+      : '';
+
+    return`<details class="area-card" style="--area:${color}" ${q||yr?'open':''}>
+      <summary>
+        <span class="area-dot">◆</span>
+        <span class="area-title">
+          <strong>${esc(g.area)}</strong>
+          <small>${g.items.length} projeto(s) / produto(s)${suffix}</small>
+        </span>
+        <span>⌄</span>
+      </summary>
+      <div class="area-body">
+        <div class="area-desc">${esc(g.descricao||'Descrição da área ainda não cadastrada.')}</div>
+        <div class="portfolio-list">
+          ${g.items.map(x=>`<article class="portfolio-product">
+            <div class="project-top">
+              <div class="project-name">${esc(x.nome||'Projeto sem nome')}</div>
+              <span class="year-chip">${esc(x.ano||'Histórico')}</span>
+            </div>
+            <div class="project-meta">
+              <span class="pill ${pillClass(x.status)}">${esc(x.status)}</span>
+              ${x.interesse?`<span class="year-chip">${esc(x.interesse)}</span>`:''}
+              ${x.id?`<span class="year-chip">${esc(x.id)}</span>`:''}
+            </div>
+            ${x.descricao?`<div class="strength">${esc(x.descricao)}</div>`:''}
+            ${x.pontos?`<div class="strength"><b>Pontos fortes:</b> ${esc(x.pontos)}</div>`:''}
+            ${x.link?`<a class="project-link" href="${esc(x.link)}" target="_blank" rel="noopener">Abrir plataforma ↗</a>`:''}
+          </article>`).join('')}
+        </div>
+      </div>
+    </details>`;
+  }).join('')||'<div class="card" style="padding:28px;text-align:center;color:#73857e">Nenhum projeto corresponde aos filtros.</div>';
 }
 
 function renderOverview(){renderKPIs();renderCharts();renderPlanning();renderCalendar();renderActivitySummary()}
